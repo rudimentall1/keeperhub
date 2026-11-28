@@ -83,3 +83,12 @@ If any of the above commands fail or show errors:
 - **No dependencies field**: Do not use the `dependencies` field in plugin `index.ts` files. All API calls should use native `fetch`.
 - **Why**: Using `fetch` instead of SDKs reduces supply chain attack surface. SDKs have transitive dependencies that could be compromised.
 
+## Architecture Quality Scan
+
+- The advisory structural scan is defined in `.github/workflows/architecture-audit.yml`.
+- The scan uses the pinned multi-language `deslop-please` CLI and SCIP TypeScript indexer; it checks discovered TypeScript and JavaScript projects in this monorepo.
+- Treat diagnostics as review prompts, not confirmed defects. Review dependency direction and ownership boundaries before changing code.
+- Do not mechanically reorganize packages, create barrel files, or change public API contracts just to silence a finding.
+- Do not add a blanket allowlist or run `--update-allow` without a reviewed and documented exception.
+- The scan is advisory and does not replace `pnpm type-check`, `pnpm check`, package-specific tests, security review, or deployment validation.
+- The scanner does not rewrite source code and is not allowed to introduce application dependencies or modify pnpm lockfiles.
